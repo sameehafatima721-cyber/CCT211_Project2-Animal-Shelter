@@ -48,6 +48,10 @@ class AnimalForm:
         # make widgets
         self.make_widgets()
 
+        # fill out the form if editing
+        if animal is not None:
+            self.fill_form()
+
 
     # making all the widgets needed for the form
     def make_widgets(self):
@@ -112,15 +116,50 @@ class AnimalForm:
 
     # puts the animal being edited into the boxes filled and its used for when the user edits
     def fill_form(self):
-        pass
+        self.data["Name"].set(self.animal.name)
+        self.data["Species"].set(self.animal.species)
+        self.data["Age"].set(self.animal.age)
+        self.data["Weight"].set(self.animal.weight)
+        self.data["Weight unit"].set(self.animal.weight_unit)
+        self.data["Intake date"].set(self.animal.intake_date)
+        self.data["Status"].set(self.animal.status)
+        self.data["Vaccination"].set(self.animal.vaccination)
+        self.notes_text.insert(tk.INSERT, self.animal.notes)
 
 
-    # saves the animal
+    # saves the animal, refreshes the list, and then closes the form
     def save_animal(self):
-       pass
+        # stops here if anything in the form is filled out wrong
+        if not self.check_form():
+            return
+
+        # getting everything the user typed or selected from the dropdown menu options
+        name = self.data["Name"].get()
+        species = self.data["Species"].get()
+        age = int(self.data["Age"].get())
+        weight = float(self.data["Weight"].get())
+        weight_unit = self.data["Weight unit"].get()
+        intake_date = self.data["Intake date"].get()
+        status = self.data["Status"].get()
+        vaccination = self.data["Vaccination"].get()
+        notes = self.notes_text.get("1.0", tk.END)
+
+        # a new animal has no id yet, so it starts as none
+        new_animal = Animal(None, name, species, age, weight, weight_unit,
+                            intake_date, status, vaccination, notes)
+
+        if self.animal is None: # the form was opened without an animal, so adds a new one
+            self.data_manager.add_animal(new_animal)
+
+        else: # when user is editing an animal, it keeps the id it already had
+            new_animal.animal_id = self.animal.animal_id
+            self.data_manager.update_animal(new_animal)
+
+        # the main window redraws its list, then this form closes
+        self.refresh_list()
+        self.window.destroy()
 
 
     # checks if the users input is valid 
     def check_form(self):
         pass
-
