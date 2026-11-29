@@ -8,6 +8,7 @@ The window where the user adds a new animal or edits an old one.
 
 import tkinter as tk
 import tkinter.scrolledtext as st
+import tkinter.messagebox as mb
 from animal import *
 
 
@@ -38,7 +39,7 @@ class AnimalForm:
         self.data["Intake date"] = tk.StringVar()
         self.data["Status"] = tk.StringVar()
         self.data["Vaccination"] = tk.StringVar()
-       
+        
         # the dropdowns start on their first choice
         self.data["Species"].set(SPECIES[0])
         self.data["Weight unit"].set(WEIGHT_UNITS[0])
@@ -107,7 +108,7 @@ class AnimalForm:
         self.notes_text = st.ScrolledText(window, wrap=tk.WORD, width=40, height=10)
         self.notes_text.grid(row=8, column=0, columnspan=3, padx=10, pady=5, sticky="we")
 
-        # save and cancel buttons
+        # save and cancel buttons 
         save_button = tk.Button(window, text="Save", command=self.save_animal)
         save_button.grid(row=9, column=0, padx=10, pady=10)
         cancel_button = tk.Button(window, text="Cancel", command=window.destroy)
@@ -145,7 +146,7 @@ class AnimalForm:
         notes = self.notes_text.get("1.0", tk.END)
 
         # a new animal has no id yet, so it starts as none
-        new_animal = Animal(None, name, species, age, weight, weight_unit,
+        new_animal = Animal(None, name, species, age, weight, weight_unit, 
                             intake_date, status, vaccination, notes)
 
         if self.animal is None: # the form was opened without an animal, so adds a new one
@@ -160,6 +161,52 @@ class AnimalForm:
         self.window.destroy()
 
 
-    # checks if the users input is valid 
+    # checks if the users input is valid and returns true if yes and false if not with an error message showing
     def check_form(self):
-        pass
+        # name cant be empty
+        if self.data["Name"].get() == "":
+            mb.showerror("Missing name", "Please enter the animal's name.")
+            return False
+
+        # age has to be a whole number 
+        if not self.data["Age"].get().isdigit():
+            mb.showerror("Invalid age", "Age must be a whole number.")
+            return False
+
+        # weight has to be a number above 0
+        try:
+            weight = float(self.data["Weight"].get())
+        except ValueError:
+            mb.showerror("Invalid weight", "Weight must be a number.")
+            return False
+        if weight <= 0:
+            mb.showerror("Invalid weight", "Weight must be more than 0.")
+            return False
+
+        # the date has to look like YYYY-MM-DD (only months 1-12 and days 1-31 )
+        date = self.data["Intake date"].get()
+        year = date[0:4]
+        month = date[5:7]
+        day = date[8:10]
+
+        # it has to be 10 characters long with a - after the year and month
+        if len(date) != 10 or date[4] != "-" or date[7] != "-":
+            mb.showerror("Invalid date", "Intake date must follow YYYY-MM-DD.")
+            return False
+
+        # the year, month and day all have to be numbers
+        if not year.isdigit() or not month.isdigit() or not day.isdigit():
+            mb.showerror("Invalid date", "Intake date must follow YYYY-MM-DD.")
+            return False
+
+        # the month has to be 1-12 and the day 1-31
+        if int(month) < 1 or int(month) > 12:
+            mb.showerror("Invalid date", "The month must be between 01 and 12.")
+            return False
+        
+        if int(day) < 1 or int(day) > 31:
+            mb.showerror("Invalid date", "The day must be between 01 and 31.")
+            return False
+
+        # everything passed
+        return True
