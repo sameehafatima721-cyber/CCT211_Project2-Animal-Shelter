@@ -1,9 +1,9 @@
 """
 stats_window.py
 Animal Shelter
+Sameeha Fatima & Zeina Douglas
 
 Draws bar graphs according to the statistics and displays them on the window
-Sameeha Fatima & Zeina Douglas
 """
 
 import tkinter as tk
@@ -82,6 +82,13 @@ class StatsWindow:
         plt.ylabel("Number of Animals")
         plt.xticks(rotation=20)
 
+        # making sure y has whole numbers and not decimals
+        num = 0
+        for count in species_counts.values():
+            if count > num:
+                num = count
+        plt.yticks(list(range(num + 1)))
+
         plt.show()
 
     # draws the chart of how many animals there are of each status
@@ -105,7 +112,15 @@ class StatsWindow:
         plt.title("Animals by Status")
         plt.ylabel("Number of Animals")
 
+        # making sure y has whole numbers and not decimals
+        num = 0
+        for count in status_counts.values():
+            if count > num:
+                num = count
+        plt.yticks(list(range(num + 1)))
+
         plt.show()
+
 
     # draws the chart of how many animals there are of each vaccination
     def draw_animal_by_vaccination(self):
@@ -127,5 +142,12 @@ class StatsWindow:
         plt.bar(vaccination_counts.keys(), vaccination_counts.values())
         plt.title("Animals by Vaccination")
         plt.ylabel("Number of Animals")
+
+        # making sure y has whole numbers and not decimals
+        num = 0
+        for count in vaccination_counts.values():
+            if count > num:
+                num = count
+        plt.yticks(list(range(num + 1)))
 
         plt.show()
