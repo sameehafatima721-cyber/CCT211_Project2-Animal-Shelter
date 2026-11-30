@@ -57,6 +57,11 @@ class ShelterApp:
             self.tree.column(column, width=120, anchor="center")
 
         self.tree.pack(fill="both", expand=True, padx=15, pady=10)
+
+        # coloring the rows depending on what the user selected
+        self.tree.tag_configure("Available", background="lightgreen") # (num4 in Works Cited)
+        self.tree.tag_configure("Medical hold", background="lightyellow") 
+        self.tree.tag_configure("Adopted", background="pink")
     
         # buttons
         button_frame = tk.Frame(self.root)
