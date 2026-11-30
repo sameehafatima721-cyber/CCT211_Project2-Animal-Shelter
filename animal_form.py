@@ -105,7 +105,7 @@ class AnimalForm:
         # notes
         notes_label = tk.Label(window, text="Notes")
         notes_label.grid(row=7, column=0, padx=10, pady=5, sticky="w")
-        self.notes_text = st.ScrolledText(window, wrap=tk.WORD, width=40, height=10)
+        self.notes_text = st.ScrolledText(window, wrap=tk.WORD, width=40, height=10) # (num2 in works cited)
         self.notes_text.grid(row=8, column=0, columnspan=3, padx=10, pady=5, sticky="we")
 
         # save and cancel buttons 
@@ -125,7 +125,7 @@ class AnimalForm:
         self.data["Intake date"].set(self.animal.intake_date)
         self.data["Status"].set(self.animal.status)
         self.data["Vaccination"].set(self.animal.vaccination)
-        self.notes_text.insert(tk.INSERT, self.animal.notes)
+        self.notes_text.insert(tk.INSERT, self.animal.notes) # (num2 in works cited)
 
 
     # saves the animal, refreshes the list, and then closes the form
@@ -143,7 +143,7 @@ class AnimalForm:
         intake_date = self.data["Intake date"].get()
         status = self.data["Status"].get()
         vaccination = self.data["Vaccination"].get()
-        notes = self.notes_text.get("1.0", tk.END)
+        notes = self.notes_text.get("1.0", tk.END) # (num3 in works cited)
 
         # a new animal has no id yet, so it starts as none
         new_animal = Animal(None, name, species, age, weight, weight_unit, 
